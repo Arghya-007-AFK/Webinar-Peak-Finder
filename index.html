@@ -582,7 +582,7 @@
   }
 
   let dayFirst = false; // set per file after scanning its timestamps
-  const STAMP_RE = /^(\d{1,2})\/(\d{1,2})\/(\d{4})[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i;
+  const STAMP_RE = /^(\d{1,2})\/(\d{1,2})\/(\d{4})[ ,T]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*(AM|PM)?$/i; // time may use ':' or '.' (e.g. 11/30/2026 14.05)
   function detectDateOrder(values) {
     dayFirst = false;
     for (const v of values) { const m = String(v || '').trim().match(STAMP_RE); if (m && +m[1] > 12) { dayFirst = true; return; } }
